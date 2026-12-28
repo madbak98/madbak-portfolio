@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Vendored upstream React Bits source is kept verbatim for previews and code reference.
     "app/lab/react-bits/**",
+    // Vendored GSAP runtime is the official minified build used by WHAT I DO.
+    "public/v13/js/gsap.min.js",
   ]),
 ]);
 
