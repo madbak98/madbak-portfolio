@@ -89,7 +89,7 @@ export function V13Studio({ initialHash }: { initialHash?: string }) {
         return;
       }
       script = document.createElement("script");
-      script.src = "/v13/js/runtime.js?v=13.3.0";
+      script.src = "/v13/js/runtime.js?v=13.3.1";
       script.async = false;
       script.dataset.mbV13 = "runtime";
       script.addEventListener("load", () => {

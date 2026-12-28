@@ -67,7 +67,7 @@ const projects=[['SIGMA','Sigma','WEB DESIGN + DEVELOPMENT','https://sigmaa.pro'
 buttons.forEach((b,i)=>b.onclick=()=>scrollTo(0,$('#work').offsetTop+i*($('#work').offsetHeight-$('.works').offsetHeight)/3+2))
 let prev=-1
 const face=$('.face');let mood=0,last=0
-function change(n){face.dataset.mood=mood=n;for(let i=0;i<4;i++)face.children[i].hidden=i!==n}
+function change(n){face.dataset.mood=mood=n;const next=face.children[n];const show=()=>{if(mood!==n)return;for(let i=0;i<4;i++)face.children[i].hidden=i!==n};if(next&&!next.complete){next.loading='eager';const ready=next.decode?next.decode():Promise.resolve();ready.then(show).catch(show)}else show()}
 const bubble=$('#hello'),word=$('#hello em')
 let timer
 function greet(){
@@ -83,7 +83,7 @@ function greet(){
  speak()
 }
 change(0);face.onclick=()=>{change((mood+1)%3);bubble.hidden=mood!==0;if(!mood)greet()}
-const warmFaces=()=>{for(let i=1;i<4;i++){const img=face.children[i];if(img&&img.decode)img.decode().catch(()=>{})}}
+const warmFaces=()=>{for(let i=1;i<4;i++){const img=face.children[i];if(!img)continue;img.loading='eager';if(img.decode)img.decode().catch(()=>{})}}
 if('requestIdleCallback' in window)requestIdleCallback(warmFaces,{timeout:2500});else setTimeout(warmFaces,900)
 const shots=['/v13/assets/2cae9abb4052c381.webp','/v13/assets/eff366bce5fdd9d8.webp','/v13/assets/b1d73bcd0fdc053e.webp','/v13/assets/11bc441eb3eaad79.webp','/v13/assets/d8f6f5501feddc27.webp','/v13/assets/089c6a1cc6d230e3.webp','/v13/assets/1e73ea2ad90d203d.webp','/v13/assets/bcaa4f7237a8bec2.webp','/v13/assets/d7c486db31cf1783.webp']
 const poster=$('#poster')
