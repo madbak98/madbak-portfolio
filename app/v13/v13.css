@@ -76,7 +76,7 @@ html.mb-v13-active, html.mb-v13-active body {
 .mb-v13 .face{position:absolute;padding:0;right:4%;top:13%;width:40%;height:74%;overflow:hidden;transform-origin:50% 40%;clip-path:polygon(0 0,94% 0,94% 3%,97% 3%,97% 6%,100% 6%,100% 100%,6% 100%,6% 97%,3% 97%,3% 94%,0 94%)}
 .mb-v13 .face img{width:100%;height:100%;top:0;object-position:50% 35%;mask-image:none;mix-blend-mode:normal}
 .mb-v13 #services,.mb-v13 #about,.mb-v13 #desk98,.mb-v13 #brief,.mb-v13 #contact{content-visibility:auto;contain-intrinsic-size:auto 1200px}
-.mb-v13 .face .badge{top:auto;bottom:2%;right:4%;width:29%;height:auto;mix-blend-mode:screen;transform:rotate(-10deg)}
+.mb-v13 .face .badge{top:auto;bottom:2%;right:4%;width:29%;height:auto;transform:rotate(-10deg)}
 .mb-v13 .copy{pointer-events:none}
 .mb-v13 h1{font-size:min(12vw,20svh);color:#f5f3ff}
 .mb-v13 h1 span{background:#89aefa}
@@ -518,7 +518,7 @@ html.mb-v13-active, html.mb-v13-active body {
 .mb-v13 #reset98{width:10%}}
 @media(prefers-reduced-motion:reduce){.mb-v13 #desk98 *{transition:none!important;animation:none!important}
 .mb-v13 .boot98 .scene98{transform:none}}
-.mb-v13 .mbSeal.mbSeal{position:static!important;inset:auto!important;transform:none!important;display:inline-block;vertical-align:middle;width:82px;height:auto;aspect-ratio:1.337;object-fit:contain}
+.mb-v13 .mbSeal.mbSeal{position:static!important;inset:auto!important;transform:none!important;display:inline-block;vertical-align:middle;width:82px;height:auto;aspect-ratio:1.337;object-fit:contain;mix-blend-mode:normal;mask-image:none}
 .mb-v13 nav .mbSeal.mbSeal{width:clamp(52px,9svh,90px)}
 .mb-v13 #intro98 .mbSeal{width:4.8em}
 .mb-v13 #intro98 small{display:flex;align-items:center;gap:.6em}
@@ -556,7 +556,7 @@ html.mb-v13-active, html.mb-v13-active body {
 .mb-v13 #brief.os-brief .os-heading{grid-area:heading;min-width:0}
 .mb-v13 #brief.os-brief .os-brand{display:flex;align-items:center;gap:13px;margin-bottom:27px;font:700 clamp(12px,.9vw,16px)/1.2 monospace;letter-spacing:.04em;color:#f2dfef}
 .mb-v13 #brief.os-brief .os-brand small{font-size:.83em;color:#ffadbd}
-.mb-v13 #brief.os-brief img.os-seal.mbSeal{position:static!important;width:clamp(82px,6vw,117px)!important;height:auto;aspect-ratio:1.337;object-fit:contain;mix-blend-mode:normal;mask-image:none;transform:none!important;clip-path:polygon(39.8% 0%,44% 1%,48.6% 4%,52.6% 8.8%,57% 12%,61.2% 12.8%,66% 12%,69.8% 11.5%,74% 12.3%,77.8% 14.4%,81% 18.7%,83.2% 23.8%,84.6% 28.6%,87.4% 32.4%,92.4% 36.1%,96.2% 39.3%,99.4% 44.7%,100% 50.3%,99.4% 56.4%,96.8% 63.6%,92.8% 68.4%,88.6% 71.9%,83.6% 75.4%,79.8% 80%,76% 86.9%,72.2% 92.8%,68% 96.5%,62% 99.2%,55.6% 100%,50.4% 98.7%,45.4% 96%,41.4% 92.5%,37.2% 89.3%,32.2% 86.4%,28% 85.8%,21% 86.1%,15.8% 84.8%,11.4% 81.3%,8.4% 76.5%,6.8% 69.3%,7% 61.8%,6% 56.1%,4% 50.8%,.8% 45.5%,0% 39%,1.4% 31.6%,7% 25.9%,15.2% 22.2%,22% 15.5%,27.8% 5.3%,32% 2.1%,36% .5%);}
+.mb-v13 #brief.os-brief img.os-seal.mbSeal{position:static!important;width:clamp(82px,6vw,117px)!important;height:auto;aspect-ratio:1.337;object-fit:contain;mix-blend-mode:normal;mask-image:none;transform:none!important;}
 .mb-v13 #brief.os-brief h2{margin:0 0 20px;font:1000 clamp(49px,5.8vw,110px)/.87 Arial,sans-serif;letter-spacing:-.078em;transform:none;-webkit-text-stroke:.024em;color:#fff3df}
 .mb-v13 #brief.os-brief h2 i{color:#ffa6ba}
 .mb-v13 #brief.os-brief .os-heading p{font:500 clamp(16px,1.25vw,22px)/1.5 Arial,sans-serif;letter-spacing:-.025em;margin:0;color:#dfd9e8;max-width:38ch}

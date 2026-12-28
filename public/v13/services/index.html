@@ -16,7 +16,7 @@
 <link rel="preload" href="/v13/assets/25f53f7843b6a8c6.webp" as="image">
 <link rel="preload" href="/v13/assets/70d7d41054bcd31f.webp" as="image">
 <link rel="preload" href="/v13/assets/43a5f6c7e747a5d4.webp" as="image">
-<link rel="preload" href="/v13/assets/7461e8bb9a88f212.webp" as="image">
+<link rel="preload" href="/v13/assets/cde9cb92c0e8b3dc.webp" as="image">
 <script src="/v13/js/gsap.min.js"></script>
 <style>
   @font-face {
@@ -920,7 +920,6 @@
   }
   #what-i-do-v5 .wid-seal{
     width:clamp(74px,6.2vw,112px);
-    clip-path:polygon(39.8% 0%,44% 1%,48.6% 4%,52.6% 8.8%,57% 12%,61.2% 12.8%,66% 12%,69.8% 11.5%,74% 12.3%,77.8% 14.4%,81% 18.7%,83.2% 23.8%,84.6% 28.6%,87.4% 32.4%,92.4% 36.1%,96.2% 39.3%,99.4% 44.7%,100% 50.3%,99.4% 56.4%,96.8% 63.6%,92.8% 68.4%,88.6% 71.9%,83.6% 75.4%,79.8% 80%,76% 86.9%,72.2% 92.8%,68% 96.5%,62% 99.2%,55.6% 100%,50.4% 98.7%,45.4% 96%,41.4% 92.5%,37.2% 89.3%,32.2% 86.4%,28% 85.8%,21% 86.1%,15.8% 84.8%,11.4% 81.3%,8.4% 76.5%,6.8% 69.3%,7% 61.8%,6% 56.1%,4% 50.8%,.8% 45.5%,0% 39%,1.4% 31.6%,7% 25.9%,15.2% 22.2%,22% 15.5%,27.8% 5.3%,32% 2.1%,36% .5%);
     filter:drop-shadow(0 3px 4px #07081066);
   }
   #what-i-do-v5 .head .title{
@@ -1065,7 +1064,7 @@
     <div class="debug-layer" id="debug-layer" aria-hidden="true"></div>
 
     <header class="head">
-      <div class="wid-kicker"><img class="wid-seal" id="wid-seal" src="/v13/assets/7461e8bb9a88f212.webp" alt="MADBAK" decoding="async" fetchpriority="high"><span>/</span><span>1998</span></div>
+      <div class="wid-kicker"><img class="wid-seal" id="wid-seal" src="/v13/assets/cde9cb92c0e8b3dc.webp" alt="MADBAK" decoding="async" fetchpriority="high"><span>/</span><span>1998</span></div>
       <h1 class="title" id="wid-heading"><span class="reveal-mask"><span class="reveal-inner">WHAT I DO<span class="dot">.</span></span></span></h1>
       <p class="services-line"><span class="reveal-mask"><span class="reveal-inner">Independent design &amp; development.</span></span></p>
     </header>
@@ -2843,7 +2842,7 @@ function createMadbakPhosphor(makeCanvas) {
     loadImage("/v13/assets/a299433a30ba6af4.webp"),
     loadImage("/v13/assets/aaff5b4ee0cd7bb7.webp"),
     loadImage("/v13/assets/25f53f7843b6a8c6.webp"),
-    loadImage("/v13/assets/7461e8bb9a88f212.webp"),
+    loadImage("/v13/assets/cde9cb92c0e8b3dc.webp"),
     ...ORDER.map(id=>loadImage(shells[id].querySelector(".cart-img").src))
   ]).then(([reg]) => {
     REG = reg || FALLBACK_REG;
@@ -2956,30 +2955,6 @@ const stage=document.getElementById("stage");
 function size(){try{document.documentElement.style.setProperty("--host-vh",parent.innerHeight+"px")}catch(e){}
 parent.postMessage({type:"madbak-services-height",height:Math.ceil(stage.offsetHeight)},"*")}
 new ResizeObserver(size).observe(stage);window.addEventListener("resize",size);size()})();
-</script>
-<script>
-(function(){
-  const seal=document.getElementById("wid-seal");
-  if(!seal)return;
-  seal.decode().then(()=>{
-    const c=document.createElement("canvas");
-    c.width=seal.naturalWidth;c.height=seal.naturalHeight;
-    const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(seal,0,0);
-    const d=ctx.getImageData(0,0,c.width,c.height),a=d.data,w=c.width,h=c.height;
-    const seen=new Uint8Array(w*h),stack=[0];
-    while(stack.length){
-      const p=stack.pop();
-      if(seen[p])continue;seen[p]=1;
-      const i=p*4;
-      if(a[i+3] && Math.max(a[i],a[i+1],a[i+2])>46)continue;
-      a[i+3]=0;
-      const x=p%w,y=Math.floor(p/w);
-      if(x>0)stack.push(p-1);if(x<w-1)stack.push(p+1);
-      if(y>0)stack.push(p-w);if(y<h-1)stack.push(p+w);
-    }
-    ctx.putImageData(d,0,0);seal.src=c.toDataURL("image/webp",.95);
-  }).catch(()=>{});
-})();
 </script>
 <style id="madbak-v1229-arrow-only">
 @media (max-width: 1024px), (any-pointer: coarse) and (max-width: 1600px) {

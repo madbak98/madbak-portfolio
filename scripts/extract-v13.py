@@ -327,7 +327,7 @@ html.mb-v13-active, html.mb-v13-active body {
         count=1,
     )
 
-    badge_src = "/v13/assets/7461e8bb9a88f212.webp"
+    badge_src = "/v13/assets/cde9cb92c0e8b3dc.webp"
 
     def fill_seal(match: re.Match[str]) -> str:
         tag = match.group(0)

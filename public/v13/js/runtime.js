@@ -486,18 +486,6 @@ function printLabel(p,i){
 }
 
 await document.querySelector(".face img").decode()
-const source=document.querySelector('img.badge');await source.decode()
-const seal=document.createElement('canvas');seal.width=source.naturalWidth;seal.height=source.naturalHeight
-const sc=seal.getContext('2d',{willReadFrequently:true});sc.drawImage(source,0,0)
-const pixels=sc.getImageData(0,0,seal.width,seal.height),rgba=pixels.data,stack=[0]
-if(rgba[3])while(stack.length){
- const n=stack.pop()
- if(!rgba[n+3]||Math.max(rgba[n],rgba[n+1],rgba[n+2])>46)continue
- rgba[n+3]=0;stack.push(n-4,n+4,n-seal.width*4,n+seal.width*4)
-}
-sc.putImageData(pixels,0,0)
-const uri=seal.toDataURL('image/webp',.95)
-document.querySelectorAll('.mbSeal').forEach(el=>el.src=uri)
 const cutouts=[
 'M335 417 Q334 402 349 399 L389 394 L392 397 L397 393 L463 385 L464 382 L719 350 L721 352 L763 347 Q767 346 771 349 L800 366 Q804 369 805 376 L888 695 L899 741 Q903 762 886 767 L429 848 Q412 851 409 834 L336 437 Q333 430 335 417 Z',
 'M1038 376 Q1041 362 1054 364 L1091 369 L1093 372 L1097 370 L1147 379 L1149 377 L1426 421 L1427 425 L1432 426 L1434 424 L1490 433 Q1496 434 1500 440 L1518 460 Q1523 465 1521 476 L1453 873 Q1450 889 1435 886 L1389 877 L1166 833 L957 793 Q943 790 945 774 L946 763 L1006 506 Z'
