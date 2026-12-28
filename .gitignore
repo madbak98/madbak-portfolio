@@ -43,3 +43,10 @@ pnpm-debug.log*
 
 # typescript
 *.tsbuildinfo
+
+# local V13.1 design reference (kept on disk, not committed)
+/reference/
+
+# python cache
+__pycache__/
+*.py[cod]

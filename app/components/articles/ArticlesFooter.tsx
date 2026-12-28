@@ -6,6 +6,7 @@ const LINKS = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/works/websites" },
   { label: "MADLAB", href: "/lab" },
+  { label: "Journal", href: "/journal" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/#contact" },

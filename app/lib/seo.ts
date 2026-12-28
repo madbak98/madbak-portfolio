@@ -523,6 +523,7 @@ export const SITEMAP_ROUTES: {
 }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/lab", changeFrequency: "weekly", priority: 0.95 },
+  { path: "/journal", changeFrequency: "weekly", priority: 0.92 },
   { path: "/articles", changeFrequency: "weekly", priority: 0.9 },
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
   { path: "/about", changeFrequency: "monthly", priority: 0.85 },

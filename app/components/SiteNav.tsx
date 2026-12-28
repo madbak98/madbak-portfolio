@@ -65,6 +65,7 @@ export function SiteNav({
   const labActive = pathname === "/lab" || pathname?.startsWith("/lab/");
   const servicesActive = pathname === "/services";
   const articlesActive = pathname === "/articles" || pathname?.startsWith("/articles/");
+  const journalActive = pathname === "/journal";
   const aboutActive = pathname === "/about";
   const menuId = useId();
   const menuShellRef = useRef<HTMLDivElement>(null);
@@ -255,6 +256,15 @@ export function SiteNav({
             </Link>
 
             <Link
+              href="/journal"
+              className={`${linkClass} ${journalActive ? "text-[#ff2a2a]" : ""}`}
+              onClick={() => setWorksMenuOpen(false)}
+            >
+              Journal
+              {linkUnderline}
+            </Link>
+
+            <Link
               href="/services"
               className={`${linkClass} ${servicesActive ? "text-[#ff2a2a]" : ""}`}
               onClick={() => setWorksMenuOpen(false)}
@@ -417,6 +427,14 @@ export function SiteNav({
             onClick={() => setWorksMenuOpen(false)}
           >
             {t("nav_articles")}
+            {linkUnderline}
+          </Link>
+          <Link
+            href="/journal"
+            className={`${linkClass} shrink-0 whitespace-nowrap ${journalActive ? "text-[#ff2a2a]" : ""}`}
+            onClick={() => setWorksMenuOpen(false)}
+          >
+            Journal
             {linkUnderline}
           </Link>
           <Link
@@ -638,6 +656,14 @@ export function MobileNavOverlay({
             onClick={() => setMobileNavOpen(false)}
           >
             {t("nav_articles")}
+          </Link>
+
+          <Link
+            href="/journal"
+            className={`${itemClass} ${pathname === "/journal" ? "text-[#ff2a2a]" : "text-[#EBE8E1]"}`}
+            onClick={() => setMobileNavOpen(false)}
+          >
+            Journal
           </Link>
 
           <Link
