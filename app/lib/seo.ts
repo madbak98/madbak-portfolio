@@ -12,6 +12,7 @@ import {
   getSameAsProfiles,
   PERSON_ALTERNATE_NAME,
   PERSON_NAME,
+  IS_VERCEL_PREVIEW,
   SITE_NAME,
   SITE_URL,
 } from "./site";
@@ -147,17 +148,23 @@ const OG_LOCALE: Record<LangKey, string> = {
   fa: "fa_IR",
 };
 
-const INDEXABLE_ROBOTS: Metadata["robots"] = {
-  index: true,
-  follow: true,
-  googleBot: {
-    index: true,
-    follow: true,
-    "max-image-preview": "large",
-    "max-snippet": -1,
-    "max-video-preview": -1,
-  },
-};
+const INDEXABLE_ROBOTS: Metadata["robots"] = IS_VERCEL_PREVIEW
+  ? {
+      index: false,
+      follow: false,
+      googleBot: { index: false, follow: false },
+    }
+  : {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    };
 
 function brandSuffix(lang: LangKey): string {
   return lang === "fa" ? " — MADBAK" : ` — ${SITE_NAME}`;

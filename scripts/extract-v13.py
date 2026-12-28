@@ -392,6 +392,13 @@ html.mb-v13-active, html.mb-v13-active body {
     for name, doc in nested.items():
         rewritten = rewrite_data_uris(doc)
         rewritten = rewrite_production_lab_links(rewritten)
+        if name == "services" and "/v13/js/gsap.min.js" not in rewritten:
+            rewritten = rewritten.replace(
+                "<title>MADBAK Studio — WHAT I DO V5.8</title>",
+                "<title>MADBAK Studio — WHAT I DO V5.8</title>\n"
+                '<script src="/v13/js/gsap.min.js"></script>',
+                1,
+            )
         target = (SERVICES_DIR if name == "services" else JOURNAL_DIR) / "index.html"
         target.write_text(rewritten, encoding="utf-8")
 

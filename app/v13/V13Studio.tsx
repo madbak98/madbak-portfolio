@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import ReactDOM from "react-dom";
 
 import { V13_MARKUP } from "./markup";
 import "./v13.css";
@@ -12,12 +13,46 @@ declare global {
   }
 }
 
+const WHAT_I_DO_PRELOADS: Array<{
+  href: string;
+  as: "document" | "script" | "image" | "font";
+  type?: string;
+  crossOrigin?: "anonymous";
+}> = [
+  { href: "/v13/services/index.html", as: "document" },
+  { href: "/v13/js/gsap.min.js", as: "script" },
+  { href: "/v13/fonts/88d18703f9748b26.ttf", as: "font", type: "font/ttf", crossOrigin: "anonymous" },
+  { href: "/v13/fonts/73cc1c4ab121ef71.ttf", as: "font", type: "font/ttf", crossOrigin: "anonymous" },
+  { href: "/v13/fonts/3ada465d069633bb.ttf", as: "font", type: "font/ttf", crossOrigin: "anonymous" },
+  { href: "/v13/assets/a299433a30ba6af4.webp", as: "image" },
+  { href: "/v13/assets/aaff5b4ee0cd7bb7.webp", as: "image" },
+  { href: "/v13/assets/228b3bf5e83f9e1c.webp", as: "image" },
+  { href: "/v13/assets/28eecb930920c195.webp", as: "image" },
+  { href: "/v13/assets/a61cea062892e928.webp", as: "image" },
+  { href: "/v13/assets/4ef806d152b53194.png", as: "image" },
+  { href: "/v13/assets/70d7d41054bcd31f.webp", as: "image" },
+  { href: "/v13/assets/43a5f6c7e747a5d4.webp", as: "image" },
+  { href: "/v13/assets/7461e8bb9a88f212.webp", as: "image" },
+];
+
+function preloadWhatIDoAssets() {
+  for (const asset of WHAT_I_DO_PRELOADS) {
+    ReactDOM.preload(asset.href, {
+      as: asset.as,
+      type: asset.type,
+      crossOrigin: asset.crossOrigin,
+    });
+  }
+}
+
 function normalizeHash(hash?: string) {
   if (!hash) return "";
   return hash.startsWith("#") ? hash : `#${hash}`;
 }
 
 export function V13Studio({ initialHash }: { initialHash?: string }) {
+  preloadWhatIDoAssets();
+
   useEffect(() => {
     const html = document.documentElement;
     html.classList.add("mb-v13-active");

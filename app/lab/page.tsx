@@ -41,17 +41,24 @@ export const metadata: Metadata = {
     description: LAB_DESCRIPTION,
     images: [absoluteUrl(DEFAULT_OG_IMAGE_PATH)],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
+  robots:
+    process.env.VERCEL_ENV === "preview"
+      ? {
+          index: false,
+          follow: false,
+          googleBot: { index: false, follow: false },
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+          },
+        },
 };
 
 type MadlabPageProps = {

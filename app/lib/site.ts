@@ -63,6 +63,7 @@ function resolveSiteUrl(): string {
 
 export const SITE_URL = resolveSiteUrl();
 export const SITE_NAME = "Madbak";
+export const IS_VERCEL_PREVIEW = process.env.VERCEL_ENV === "preview";
 export const PERSON_NAME = "Babak Ravanbakhsh";
 export const PERSON_ALTERNATE_NAME = "MADBAK";
 

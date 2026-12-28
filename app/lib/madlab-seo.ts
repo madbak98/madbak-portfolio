@@ -16,17 +16,24 @@ import {
 } from "./site";
 import { buildBreadcrumbJsonLd } from "./seo";
 
-const INDEXABLE_ROBOTS: Metadata["robots"] = {
-  index: true,
-  follow: true,
-  googleBot: {
-    index: true,
-    follow: true,
-    "max-image-preview": "large",
-    "max-snippet": -1,
-    "max-video-preview": -1,
-  },
-};
+const INDEXABLE_ROBOTS: Metadata["robots"] =
+  process.env.VERCEL_ENV === "preview"
+    ? {
+        index: false,
+        follow: false,
+        googleBot: { index: false, follow: false },
+      }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      };
 
 function robotsForExperiment(slug: string): Metadata["robots"] {
   return shouldIndexMadlabExperiment(slug) ? INDEXABLE_ROBOTS : NOINDEX_FOLLOW;
