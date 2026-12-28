@@ -75,6 +75,7 @@ html.mb-v13-active, html.mb-v13-active body {
 .mb-v13 #home{height:100svh}}
 .mb-v13 .face{position:absolute;padding:0;right:4%;top:13%;width:40%;height:74%;overflow:hidden;transform-origin:50% 40%;clip-path:polygon(0 0,94% 0,94% 3%,97% 3%,97% 6%,100% 6%,100% 100%,6% 100%,6% 97%,3% 97%,3% 94%,0 94%)}
 .mb-v13 .face img{width:100%;height:100%;top:0;object-position:50% 35%;mask-image:none;mix-blend-mode:normal}
+.mb-v13 #services,.mb-v13 #about,.mb-v13 #desk98,.mb-v13 #brief,.mb-v13 #contact{content-visibility:auto;contain-intrinsic-size:auto 1200px}
 .mb-v13 .face .badge{top:auto;bottom:2%;right:4%;width:29%;height:auto;mix-blend-mode:screen;transform:rotate(-10deg)}
 .mb-v13 .copy{pointer-events:none}
 .mb-v13 h1{font-size:min(12vw,20svh);color:#f5f3ff}
@@ -848,7 +849,8 @@ html.mb-v13-active, html.mb-v13-active body {
 @media(prefers-reduced-motion:reduce){.mb-v13 .decal129{transition:none}}
 .mb-v13 .pointer129 i{clip-path:inset(0 9% 0 0)}
 .mb-v13 .orbit129 i{background-size:184% 200%}
-.mb-v13 .decal129 i{background-image:url("/v13/assets/7987d4df9eb8cfbd.png")}
+.mb-v13 .decal129 i{background-image:none}
+.mb-v13.mb-decals-ready .decal129 i{background-image:url("/v13/assets/466c990970068849.webp")}
 .mb-v13 #about .body129 .console .cross{left:4.4%;top:62.4%;width:36%;background:linear-gradient(140deg,#8f8b94,#cecbcb 54%,#f2efea);box-shadow:inset .48cqw .75cqw 1.4cqw #37344299,0 .45cqw .35cqw #fff;transform-style:flat}
 .mb-v13 #about .body129 .cross:before, .mb-v13 #about .body129 .cross:after{content:none}
 .mb-v13 .rock130{position:absolute;inset:6% 6% 10%;width:88%;height:84%;overflow:visible;pointer-events:none;filter:drop-shadow(.65cqw 1.05cqw .7cqw #18141e85);transform:perspective(85cqw) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .09s,filter .09s}
@@ -884,7 +886,8 @@ html.mb-v13-active, html.mb-v13-active body {
 .mb-v13 #about .cross:has(:is(.pushed,:active)) .rock130{transition-duration:.045s}
 @media(prefers-reduced-motion:reduce){.mb-v13 #about .rock130{transition:none}}
 .mb-v13 #about>div:first-child p:not(.mb-sig-line){font-family:"Avenir Next",Avenir,"Segoe UI","Trebuchet MS",sans-serif!important;font-weight:500!important;letter-spacing:-.032em!important}
-.mb-v13 .bubble129 .extra132 i{background-size:400% 200%;background-image:url("/v13/assets/62a84310044a138a.png")}
+.mb-v13 .bubble129 .extra132 i{background-size:400% 200%;background-image:none}
+.mb-v13.mb-decals-ready .bubble129 .extra132 i{background-image:url("/v13/assets/baabbf32a9ca6e78.webp")}
 .mb-v13 .bubble129 .decal129:is(:hover,:focus-visible,.grabbed){z-index:9}
 .mb-v13 .bubble129 .star129{--size:13%;left:-9%;top:-10%}
 .mb-v13 .bubble129 .daisy129{--size:12%;right:-9%;top:16%}

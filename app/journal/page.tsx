@@ -38,6 +38,11 @@ export default function JournalPage() {
           url: absoluteUrl("/journal"),
         }}
       />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: 'document.documentElement.classList.add("mb-v13-active")',
+        }}
+      />
       <V13Studio initialHash="#journal" />
     </>
   );

@@ -13,6 +13,14 @@ declare global {
   }
 }
 
+const HERO_PRELOADS: Array<{
+  href: string;
+  as: "image";
+}> = [
+  { href: "/v13/assets/4bc0dff166e176d9.webp", as: "image" },
+  { href: "/v13/assets/7461e8bb9a88f212.webp", as: "image" },
+];
+
 const WHAT_I_DO_PRELOADS: Array<{
   href: string;
   as: "document" | "script" | "image" | "font";
@@ -21,26 +29,34 @@ const WHAT_I_DO_PRELOADS: Array<{
 }> = [
   { href: "/v13/services/index.html", as: "document" },
   { href: "/v13/js/gsap.min.js", as: "script" },
-  { href: "/v13/fonts/88d18703f9748b26.ttf", as: "font", type: "font/ttf", crossOrigin: "anonymous" },
-  { href: "/v13/fonts/73cc1c4ab121ef71.ttf", as: "font", type: "font/ttf", crossOrigin: "anonymous" },
-  { href: "/v13/fonts/3ada465d069633bb.ttf", as: "font", type: "font/ttf", crossOrigin: "anonymous" },
+  { href: "/v13/fonts/fc1328e2e9d2b890.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+  { href: "/v13/fonts/b27ae06980398398.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+  { href: "/v13/fonts/210fcccb5283db75.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
   { href: "/v13/assets/a299433a30ba6af4.webp", as: "image" },
   { href: "/v13/assets/aaff5b4ee0cd7bb7.webp", as: "image" },
   { href: "/v13/assets/228b3bf5e83f9e1c.webp", as: "image" },
   { href: "/v13/assets/28eecb930920c195.webp", as: "image" },
   { href: "/v13/assets/a61cea062892e928.webp", as: "image" },
-  { href: "/v13/assets/4ef806d152b53194.png", as: "image" },
+  { href: "/v13/assets/25f53f7843b6a8c6.webp", as: "image" },
   { href: "/v13/assets/70d7d41054bcd31f.webp", as: "image" },
   { href: "/v13/assets/43a5f6c7e747a5d4.webp", as: "image" },
   { href: "/v13/assets/7461e8bb9a88f212.webp", as: "image" },
 ];
 
-function preloadWhatIDoAssets() {
-  for (const asset of WHAT_I_DO_PRELOADS) {
+function preloadAssets(
+  assets: Array<{
+    href: string;
+    as: "document" | "script" | "image" | "font";
+    type?: string;
+    crossOrigin?: "anonymous";
+  }>,
+) {
+  for (const asset of assets) {
     ReactDOM.preload(asset.href, {
       as: asset.as,
       type: asset.type,
       crossOrigin: asset.crossOrigin,
+      fetchPriority: asset.href.includes("4bc0dff166e176d9") ? "high" : "auto",
     });
   }
 }
@@ -51,13 +67,14 @@ function normalizeHash(hash?: string) {
 }
 
 export function V13Studio({ initialHash }: { initialHash?: string }) {
-  preloadWhatIDoAssets();
+  const desired = normalizeHash(initialHash);
+  preloadAssets(HERO_PRELOADS);
+  if (desired === "#services") preloadAssets(WHAT_I_DO_PRELOADS);
 
   useEffect(() => {
     const html = document.documentElement;
     html.classList.add("mb-v13-active");
 
-    const desired = normalizeHash(initialHash);
     if (desired && window.location.hash !== desired) {
       window.history.replaceState(window.history.state, "", desired);
     }
@@ -72,7 +89,7 @@ export function V13Studio({ initialHash }: { initialHash?: string }) {
         return;
       }
       script = document.createElement("script");
-      script.src = "/v13/js/runtime.js?v=13.1.1";
+      script.src = "/v13/js/runtime.js?v=13.3.0";
       script.async = false;
       script.dataset.mbV13 = "runtime";
       script.addEventListener("load", () => {
@@ -90,7 +107,7 @@ export function V13Studio({ initialHash }: { initialHash?: string }) {
       script?.remove();
       html.classList.remove("mb-v13-active");
     };
-  }, [initialHash]);
+  }, [desired]);
 
   return (
     <div

@@ -16,11 +16,15 @@ import "./globals.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
+  preload: false,
 });
 
 const bevan = Bevan({
@@ -28,6 +32,7 @@ const bevan = Bevan({
   subsets: ["latin", "latin-ext"],
   weight: "400",
   display: "swap",
+  preload: false,
 });
 
 /**
@@ -40,7 +45,7 @@ const vazirmatn = Vazirmatn({
   weight: ["400", "500", "700", "900"],
   display: "swap",
   adjustFontFallback: true,
-  preload: true,
+  preload: false,
 });
 
 const home = HOME_SEO.en;

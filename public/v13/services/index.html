@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MADBAK Studio — WHAT I DO V5.8</title>
 <link rel="preload" href="/v13/js/gsap.min.js" as="script">
-<link rel="preload" href="/v13/fonts/88d18703f9748b26.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/v13/fonts/73cc1c4ab121ef71.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/v13/fonts/3ada465d069633bb.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/v13/fonts/fc1328e2e9d2b890.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/v13/fonts/b27ae06980398398.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/v13/fonts/210fcccb5283db75.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/v13/assets/a299433a30ba6af4.webp" as="image">
 <link rel="preload" href="/v13/assets/aaff5b4ee0cd7bb7.webp" as="image">
 <link rel="preload" href="/v13/assets/228b3bf5e83f9e1c.webp" as="image">
 <link rel="preload" href="/v13/assets/28eecb930920c195.webp" as="image">
 <link rel="preload" href="/v13/assets/a61cea062892e928.webp" as="image">
-<link rel="preload" href="/v13/assets/4ef806d152b53194.png" as="image">
+<link rel="preload" href="/v13/assets/25f53f7843b6a8c6.webp" as="image">
 <link rel="preload" href="/v13/assets/70d7d41054bcd31f.webp" as="image">
 <link rel="preload" href="/v13/assets/43a5f6c7e747a5d4.webp" as="image">
 <link rel="preload" href="/v13/assets/7461e8bb9a88f212.webp" as="image">
@@ -21,14 +21,14 @@
 <style>
   @font-face {
     font-family: "Archivo Black";
-    src: url("/v13/fonts/88d18703f9748b26.ttf") format("truetype");
+    src: url("/v13/fonts/fc1328e2e9d2b890.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: "IBM Plex Sans";
-    src: url("/v13/fonts/73cc1c4ab121ef71.ttf") format("truetype");
+    src: url("/v13/fonts/b27ae06980398398.woff2") format("woff2");
     font-weight: 100 700;
     font-style: normal;
     font-display: swap;
@@ -729,7 +729,7 @@
     overflow: auto;
     background:
       linear-gradient(180deg, rgba(255, 157, 177, 0.05), transparent 28%),
-      #16131d url("/v13/assets/1d3376e48f6aae43.jpg") 70% 40% / cover;
+      #16131d url("/v13/assets/1fc8d21bc4210ab1.webp") 70% 40% / cover;
     color: #f4f0ea;
     padding: 28px 28px 36px;
     border-left: 1px solid rgba(195, 184, 240, 0.28);
@@ -1042,7 +1042,7 @@
 
 
 <style id="madbak-crt-phosphor">
-@font-face{font-family:"MADBAK Terminal";src:url("/v13/fonts/3ada465d069633bb.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:block}
+@font-face{font-family:"MADBAK Terminal";src:url("/v13/fonts/210fcccb5283db75.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:block}
 #what-i-do-v5 .crt {background:#040e09}
 #what-i-do-v5 .crt canvas{image-rendering:auto;filter:contrast(1.04) saturate(1.06)}
 #what-i-do-v5 .crt .scanlines{background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);opacity:.27}
@@ -1173,7 +1173,7 @@
     <div class="sticker-enter" id="sticker-enter" aria-hidden="true">
       <div class="desk-sticker" id="desk-sticker">
         <span class="desk-sticker-shadow"></span>
-        <img src="/v13/assets/4ef806d152b53194.png" alt="" decoding="async" fetchpriority="high">
+        <img src="/v13/assets/25f53f7843b6a8c6.webp" alt="" decoding="async" fetchpriority="high">
       </div>
     </div>
     <div class="hw-label" id="hw-label" aria-hidden="true"><span>STANDBY</span></div>
@@ -2842,7 +2842,7 @@ function createMadbakPhosphor(makeCanvas) {
     (document.fonts ? document.fonts.load('700 34px "MADBAK Terminal"').catch(()=>[]) : Promise.resolve()),
     loadImage("/v13/assets/a299433a30ba6af4.webp"),
     loadImage("/v13/assets/aaff5b4ee0cd7bb7.webp"),
-    loadImage("/v13/assets/4ef806d152b53194.png"),
+    loadImage("/v13/assets/25f53f7843b6a8c6.webp"),
     loadImage("/v13/assets/7461e8bb9a88f212.webp"),
     ...ORDER.map(id=>loadImage(shells[id].querySelector(".cart-img").src))
   ]).then(([reg]) => {

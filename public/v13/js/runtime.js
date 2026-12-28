@@ -57,8 +57,11 @@
       return;
     }
 
-const $=s=>document.querySelector(s),g=$('.grain').getContext('2d'),noise=g.createImageData(600,500)
-for(let i=0;i<noise.data.length;i+=4){noise.data.fill(Math.random()*255,i,i+3);noise.data[i+3]=255}g.putImageData(noise,0,0)
+const $=s=>document.querySelector(s)
+requestAnimationFrame(()=>{
+ const g=$('.grain').getContext('2d'),noise=g.createImageData(600,500)
+ for(let i=0;i<noise.data.length;i+=4){noise.data.fill(Math.random()*255,i,i+3);noise.data[i+3]=255}g.putImageData(noise,0,0)
+})
 function clock(){$('time').textContent='GLOBAL / UTC  /  '+new Date().toLocaleTimeString('en-GB',{timeZone:'UTC'})}clock();setInterval(clock,1000)
 const projects=[['SIGMA','Sigma','WEB DESIGN + DEVELOPMENT','https://sigmaa.pro','#case2'],['OTHER SIDE','Siavash Mahmoudi','INTERACTIVE ART GALLERY','https://siavashmahmoudi.art','#case0'],['HQ','Ashkan Nobakht','VIRTUAL OFFICE / IN DEVELOPMENT','','#case1']],buttons=[...document.querySelectorAll('.works .row button')],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 buttons.forEach((b,i)=>b.onclick=()=>scrollTo(0,$('#work').offsetTop+i*($('#work').offsetHeight-$('.works').offsetHeight)/3+2))
@@ -80,7 +83,9 @@ function greet(){
  speak()
 }
 change(0);face.onclick=()=>{change((mood+1)%3);bubble.hidden=mood!==0;if(!mood)greet()}
-const shots=['/v13/assets/e5d058b6b6c80923.jpg','/v13/assets/e81ec41f340aecd3.jpg','/v13/assets/52fdca15d73baffb.jpg','/v13/assets/927ac0eecc50bdde.jpg','/v13/assets/38aa1ea37a599e92.jpg','/v13/assets/4659c1c17b898a07.jpg','/v13/assets/32da9687d19ca2a7.jpg','/v13/assets/76db2b2a893bb30a.jpg','/v13/assets/e8add1186fa37ed9.jpg']
+const warmFaces=()=>{for(let i=1;i<4;i++){const img=face.children[i];if(img&&img.decode)img.decode().catch(()=>{})}}
+if('requestIdleCallback' in window)requestIdleCallback(warmFaces,{timeout:2500});else setTimeout(warmFaces,900)
+const shots=['/v13/assets/2cae9abb4052c381.webp','/v13/assets/eff366bce5fdd9d8.webp','/v13/assets/b1d73bcd0fdc053e.webp','/v13/assets/11bc441eb3eaad79.webp','/v13/assets/d8f6f5501feddc27.webp','/v13/assets/089c6a1cc6d230e3.webp','/v13/assets/1e73ea2ad90d203d.webp','/v13/assets/bcaa4f7237a8bec2.webp','/v13/assets/d7c486db31cf1783.webp']
 const poster=$('#poster')
 let slide=0
 function showShot(n){
@@ -123,11 +128,16 @@ let h=$('.pin').offsetHeight,t=reduce?0:Math.min(1,scrollY/h/.6)
 let stage=Math.min(3,Math.floor(t*4));if(stage!==last){last=stage;change([0,1,2,1][stage]);bubble.hidden=stage!==0;if(!stage)greet()}
 bubble.style.opacity=Math.max(0,1-t*5)
 face.style.transform='scale('+(1+t*.75)+')';$('.copy').style.opacity=1-t;$('.copy').style.marginLeft=-t*25+'vw'
-let f=Math.max(0,Math.min(2.999,3*(scrollY-$('#work').offsetTop)/($('#work').offsetHeight-$('.works').offsetHeight))),k=Math.floor(f),p=projects[k]
+let work=$('#work'),nearWork=scrollY+innerHeight*1.35>work.offsetTop
+if(nearWork){
+let f=Math.max(0,Math.min(2.999,3*(scrollY-work.offsetTop)/(work.offsetHeight-$('.works').offsetHeight))),k=Math.floor(f),p=projects[k]
 if(k!==prev){prev=k;showShot(0);$('.details strong').textContent=p[1];$('.details span').textContent=p[2];$('.details a').href=p[4];buttons.forEach((b,i)=>b.className=i===k?'on':'')}
 if(!reduce){let z=Math.sin((f-k)*Math.PI);poster.style.transform='scale('+(0.96+z*.04)+') rotateY('+Math.sin(f*2*Math.PI)*3+'deg)'}
 }
-document.querySelectorAll('[data-shot]').forEach(img=>{if(img.dataset)img.src=shots[+img.dataset.shot]})
+}
+function hydrateShots(scope){
+ (scope||document).querySelectorAll('[data-shot]').forEach(img=>{if(img.dataset&&!img.getAttribute('src'))img.src=shots[+img.dataset.shot]})
+}
 const grid=$('#grid')
 function paint(e){
 let w=grid.width=grid.clientWidth,h=grid.height=grid.clientHeight,pen=grid.getContext('2d')
@@ -236,6 +246,7 @@ function route(saved){
  }
  window.scrollTo({top:y,left:0,behavior:'instant'})
  if(hash==='lab')paint()
+ if(hash==='works'||hash.startsWith('case'))hydrateShots(document.getElementById(hash))
  render()
  if(saved&&saved.ratio>=0&&saved.ratio<=1&&slide!==saved.slide)showShot(saved.slide)
  if(!sub&&scrollY===0){change(0);bubble.hidden=false;greet()}
@@ -263,7 +274,12 @@ window.addEventListener('popstate',e=>{
  if(!e.state?.mbKey)history.replaceState({mbKey:entry},'')
  route(positions.get(entry))
 })
-onscroll=render
+let scrollTick=false
+onscroll=()=>{
+ if(scrollTick)return
+ scrollTick=true
+ requestAnimationFrame(()=>{scrollTick=false;render()})
+}
 onresize=()=>{render();if(grid.clientWidth)paint()}
 route()
 const device=$('.console'),lcd=$('.lcd'),portrait=$('.lcd img')
@@ -389,17 +405,18 @@ postcard.onclick=()=>{flipped=!flipped;postcard.setAttribute('aria-pressed',flip
 $('#copyEmail').onclick=e=>copyText('madbak98@gmail.com',e.currentTarget,$('#address'))
 new IntersectionObserver(entries=>postcard.classList.toggle('typing',entries[0].isIntersecting),{threshold:.15}).observe(postcard);
 
-;(async()=>{
-const root=document.getElementById('desk98'),scene=root.firstElementChild,mat=document.getElementById('mat98'),status=document.getElementById('status98'),reset=document.getElementById('reset98'),led=document.getElementById('led98'),rail=document.getElementById('rail98')
+const bootDesk98=async()=>{
+const root=document.getElementById('desk98'); if(!root||root.dataset.booted)return; root.dataset.booted='1'
+const scene=root.firstElementChild,mat=document.getElementById('mat98'),status=document.getElementById('status98'),reset=document.getElementById('reset98'),led=document.getElementById('led98'),rail=document.getElementById('rail98')
 const mobile=matchMedia('(max-width:700px) and (orientation:portrait)'),quiet=matchMedia('(prefers-reduced-motion:reduce)').matches
 let W,H,X,Y,S,held,busy=false,current=null,frame=0,leave=false
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),rad=Math.PI/180
 const disks=[...rail.children].map((el,i)=>({el,i,name:i?'MADLAB':'WORKS',a:i?9:-8.5}))
-const images=['/v13/assets/c4f773790d6cb017.png','/v13/assets/ea88e07b079b4064.png'].map(src=>{let pic=new Image;pic.src=src;return pic})
+const images=['/v13/assets/be2a19ded09f8f7f.webp','/v13/assets/a7210cb1ad25ea73.webp'].map(src=>{let pic=new Image;pic.src=src;return pic})
 await Promise.all(images.map(pic=>pic.decode()))
 const [plate12,pic]=images
 const art12=new Image()
-art12.src="/v13/assets/1e1fa32c99316391.png"
+art12.src="/v13/assets/d624ac00633e2ca9.webp"
 await art12.decode()
 const bg=document.createElement('canvas')
 bg.width=1672;bg.height=941
@@ -428,7 +445,7 @@ function printLabel(p,i){
  if(!i){
  g.imageSmoothingEnabled=false
  const h=document.querySelector('.face img')
- g.drawImage(h,h.naturalWidth*.186,h.naturalHeight*.331,h.naturalWidth*.62,h.naturalHeight*.124,0,0,1200,323);if(typeof i!=="undefined"&&i===1){const ml=new Image();ml.onload=()=>{const sw=ml.naturalWidth,sh=ml.naturalHeight,tr=1200/323;let cw=sw,ch=sw/tr;if(ch>sh){ch=sh;cw=sh*tr;}const sx=(sw-cw)/2,sy=Math.max(0,(sh-ch)*0.12);g.clearRect(0,0,1200,323);g.drawImage(ml,sx,sy,cw,ch,0,0,1200,323);if(typeof render==="function")render();};ml.src="/v13/assets/630ad4e8fdab34ed.jpg";}
+ g.drawImage(h,h.naturalWidth*.186,h.naturalHeight*.331,h.naturalWidth*.62,h.naturalHeight*.124,0,0,1200,323);if(typeof i!=="undefined"&&i===1){const ml=new Image();ml.onload=()=>{const sw=ml.naturalWidth,sh=ml.naturalHeight,tr=1200/323;let cw=sw,ch=sw/tr;if(ch>sh){ch=sh;cw=sh*tr;}const sx=(sw-cw)/2,sy=Math.max(0,(sh-ch)*0.12);g.clearRect(0,0,1200,323);g.drawImage(ml,sx,sy,cw,ch,0,0,1200,323);if(typeof render==="function")render();};ml.src="/v13/assets/71c265f9367b6f73.webp";}
  }else{
  const r=g.createLinearGradient(0,0,1200,310);r.addColorStop(0,'#6d1449');r.addColorStop(.4,'#f44d77');r.addColorStop(1,'#ffae90');g.fillStyle=r;g.fillRect(0,0,1200,323)
  for(let k=-1;k<=3;k++){
@@ -614,6 +631,26 @@ addEventListener('mbroute',()=>{
  else if(!document.querySelector('#landing').hidden||busy||held){restore();current=null}
 })
 mobile.addEventListener('change',layout);layout()
+}
+;(() => {
+  const root = document.getElementById('desk98');
+  if (!root) return;
+  const start = () => { bootDesk98(); };
+  if (location.hash === '#about' || location.hash === '#services' || location.hash === '#brief' || location.hash === '#contact') {
+    start();
+    return;
+  }
+  if (!('IntersectionObserver' in window)) {
+    start();
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      io.disconnect();
+      start();
+    }
+  }, { rootMargin: '140% 0px' });
+  io.observe(root);
 })();
 
 
@@ -777,7 +814,67 @@ document.fonts.ready.then(scatter);scatter()
   }
   window.addEventListener("mbroute", load);
   load();
-})();;
+  const prefetch = () => {
+    if (document.querySelector('link[data-mb-journal]')) return;
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = "/v13/journal/index.html";
+    link.dataset.mbJournal = "1";
+    document.head.appendChild(link);
+  };
+  const arm = () => {
+    if ("requestIdleCallback" in window) requestIdleCallback(prefetch, { timeout: 4000 });
+    else setTimeout(prefetch, 1800);
+  };
+  if (document.readyState === "complete") arm();
+  else window.addEventListener("load", arm, { once: true });
+})();
+
+(() => {
+  const root = document.querySelector(".mb-v13");
+  const work = document.getElementById("work");
+  const enable = () => {
+    if (!root || root.classList.contains("mb-decals-ready")) return;
+    root.classList.add("mb-decals-ready");
+  };
+  if (!work || !("IntersectionObserver" in window)) enable();
+  else {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        io.disconnect();
+        enable();
+      }
+    }, { rootMargin: "35% 0px" });
+    io.observe(work);
+  }
+})();
+
+(() => {
+  const frame = document.getElementById("madbak-services-frame");
+  const section = document.getElementById("services");
+  let loaded = false;
+  function load() {
+    if (!frame || loaded) return;
+    loaded = true;
+    frame.setAttribute("src", frame.getAttribute("data-src") || "/v13/services/index.html");
+  }
+  function maybeHash() {
+    if (location.hash === "#services") load();
+  }
+  window.addEventListener("mbroute", maybeHash);
+  maybeHash();
+  if (section && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        io.disconnect();
+        load();
+      }
+    }, { rootMargin: "140% 0px" });
+    io.observe(section);
+  } else {
+    load();
+  }
+})();
   } catch (err) {
     console.error("[madbak-v13] runtime error", err);
   }

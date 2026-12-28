@@ -10,6 +10,11 @@ export default function Page() {
   return (
     <>
       <JsonLd data={buildAboutPageJsonLd("en")} />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: 'document.documentElement.classList.add("mb-v13-active")',
+        }}
+      />
       <V13Studio initialHash="#about" />
     </>
   );
