@@ -1,0 +1,146 @@
+{
+  "checkpoint": "8cab54c64b8d84a67a348fdbaeaedd4c14354e18",
+  "unused": [
+    {
+      "path": "public/about-hero.mp4",
+      "bytes": 9809861,
+      "git_hash": "8467275f71a7d3aeaeb9206c7170eeef9d2e90ca",
+      "reason": "No source, CSS, runtime, metadata, or dynamic reference. /about now serves V13Studio; AboutPage uses the frame sequence instead of this MP4.",
+      "classification": "CONFIRMED UNUSED"
+    },
+    {
+      "path": "public/assets/pixel-walk-sheet.png",
+      "bytes": 1343909,
+      "git_hash": "5b269989ff54ff3f68768cfdf0426a6a5c6af985",
+      "reason": "No references. PixelWalkMarquee uses /pixel-walk.png; this sheet is an unused leftover.",
+      "classification": "CONFIRMED UNUSED"
+    },
+    {
+      "path": "public/assets/walksheet.png",
+      "bytes": 1146198,
+      "git_hash": "01859091c5ddf2c9325a98e4eab1437a918ff227",
+      "reason": "No references. Distinct from pixel-walk-sheet.png and unused by current CSS/JS.",
+      "classification": "CONFIRMED UNUSED"
+    },
+    {
+      "path": "public/models/dialogue-button.glb",
+      "bytes": 789228,
+      "git_hash": "be48862d2d9b2b86a6b7faacde8fa373abbafbec",
+      "reason": "No GLTF loader, component, or runtime reference remains.",
+      "classification": "CONFIRMED UNUSED"
+    },
+    {
+      "path": "public/articles/vibe-coding-risk.webp",
+      "bytes": 288630,
+      "git_hash": "473909fb77de5d45595c160374fb7b496725120e",
+      "reason": "Article slug is absent from ARTICLES, sitemap, journal, and SEO. /articles/vibe-coding-risk returns 404.",
+      "classification": "CONFIRMED UNUSED"
+    },
+    {
+      "path": "public/articles/vibe-coding-risk-inline-1.webp",
+      "bytes": 281180,
+      "git_hash": "4a03c2d96eb8a6e9b99feaf64b2cbdede2469053",
+      "reason": "Inline image for a removed article; no remaining consumer.",
+      "classification": "CONFIRMED UNUSED"
+    },
+    {
+      "path": "public/articles/vibe-coding-risk-inline-2.webp",
+      "bytes": 270434,
+      "git_hash": "868b6a30439816bb4c1de8805c9801e0d8cdf65b",
+      "reason": "Inline image for a removed article; no remaining consumer.",
+      "classification": "CONFIRMED UNUSED"
+    }
+  ],
+  "duplicates_removed": [
+    {
+      "removed": "public/v13/assets/1140c5cf338e9fbb.webp",
+      "kept": "public/articles/cybersecurity-stack.webp",
+      "bytes": 519810,
+      "git_hash": "1cca9d2eca7f07f19d62165c394c3bc01c710c10",
+      "journal_replacements": 1,
+      "reason": "Byte-identical duplicate of the public article asset. Journal now references the preserved /articles URL.",
+      "classification": "DUPLICATE"
+    },
+    {
+      "removed": "public/v13/assets/37506c960c8fd08d.webp",
+      "kept": "public/articles/beyond-the-framework-inline.webp",
+      "bytes": 455656,
+      "git_hash": "c7b9582ee7e016f696d1cb999d1ee34b0febd5e3",
+      "journal_replacements": 1,
+      "reason": "Byte-identical duplicate of the public article asset. Journal now references the preserved /articles URL.",
+      "classification": "DUPLICATE"
+    },
+    {
+      "removed": "public/v13/assets/4665c96290ea3f20.webp",
+      "kept": "public/articles/ai-coding-tools-inline.webp",
+      "bytes": 292742,
+      "git_hash": "855a3f057e717074f2337f042e76910b78c7d980",
+      "journal_replacements": 1,
+      "reason": "Byte-identical duplicate of the public article asset. Journal now references the preserved /articles URL.",
+      "classification": "DUPLICATE"
+    },
+    {
+      "removed": "public/v13/assets/e8dc653f83c8412d.webp",
+      "kept": "public/articles/design-code-creative-inline.webp",
+      "bytes": 261036,
+      "git_hash": "9f7824f430999e0d304c3c0acffb3578d38015d7",
+      "journal_replacements": 1,
+      "reason": "Byte-identical duplicate of the public article asset. Journal now references the preserved /articles URL.",
+      "classification": "DUPLICATE"
+    },
+    {
+      "removed": "public/v13/assets/f757f1e87a5b638a.webp",
+      "kept": "public/articles/cybersecurity-stack-inline.webp",
+      "bytes": 234446,
+      "git_hash": "2c8378c1d2b5d1e3818237ac18f05c9d73c43b35",
+      "journal_replacements": 1,
+      "reason": "Byte-identical duplicate of the public article asset. Journal now references the preserved /articles URL.",
+      "classification": "DUPLICATE"
+    },
+    {
+      "removed": "public/v13/assets/3203de23a770f41e.webp",
+      "kept": "public/articles/design-code-creative.webp",
+      "bytes": 205540,
+      "git_hash": "b40bb805f5499e03c6fda1614a8ba053fb8068d5",
+      "journal_replacements": 1,
+      "reason": "Byte-identical duplicate of the public article asset. Journal now references the preserved /articles URL.",
+      "classification": "DUPLICATE"
+    },
+    {
+      "removed": "public/v13/assets/1f28a651b8074cd1.webp",
+      "kept": "public/articles/ai-coding-tools.webp",
+      "bytes": 157326,
+      "git_hash": "e31152381fadc6bfe3360b2ffb8f5c99a6c6409d",
+      "journal_replacements": 1,
+      "reason": "Byte-identical duplicate of the public article asset. Journal now references the preserved /articles URL.",
+      "classification": "DUPLICATE"
+    },
+    {
+      "removed": "public/v13/assets/b1936e0c4e4a5427.webp",
+      "kept": "public/articles/beyond-the-framework.webp",
+      "bytes": 126976,
+      "git_hash": "1f10bbbdc46459691e3b20f9f37dfb6b0086fe49",
+      "journal_replacements": 1,
+      "reason": "Byte-identical duplicate of the public article asset. Journal now references the preserved /articles URL.",
+      "classification": "DUPLICATE"
+    },
+    {
+      "removed": "public/v13/assets/631ac1469c80c4cd.webp",
+      "kept": "public/articles/vibe-coding-future.webp",
+      "bytes": 118296,
+      "git_hash": "03fb35cd422cfe44ba8f59b21aeb0621af2c4bab",
+      "journal_replacements": 1,
+      "reason": "Byte-identical duplicate of the public article asset. Journal now references the preserved /articles URL.",
+      "classification": "DUPLICATE"
+    },
+    {
+      "removed": "public/v13/assets/052c93a850d795fd.webp",
+      "kept": "public/articles/vibe-coding-future-inline.webp",
+      "bytes": 102194,
+      "git_hash": "07cbcce6f3937410ada0f31b0a1659e4bdc1974a",
+      "journal_replacements": 1,
+      "reason": "Byte-identical duplicate of the public article asset. Journal now references the preserved /articles URL.",
+      "classification": "DUPLICATE"
+    }
+  ]
+}

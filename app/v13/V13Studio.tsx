@@ -18,7 +18,7 @@ const HERO_PRELOADS: Array<{
   as: "image";
 }> = [
   { href: "/v13/assets/4bc0dff166e176d9.webp", as: "image" },
-  { href: "/v13/assets/cde9cb92c0e8b3dc.webp", as: "image" },
+  { href: "/v13/assets/badge-384-82a741eab1987c54.webp", as: "image" },
 ];
 
 const WHAT_I_DO_PRELOADS: Array<{
@@ -39,8 +39,7 @@ const WHAT_I_DO_PRELOADS: Array<{
   { href: "/v13/assets/a61cea062892e928.webp", as: "image" },
   { href: "/v13/assets/25f53f7843b6a8c6.webp", as: "image" },
   { href: "/v13/assets/70d7d41054bcd31f.webp", as: "image" },
-  { href: "/v13/assets/43a5f6c7e747a5d4.webp", as: "image" },
-  { href: "/v13/assets/cde9cb92c0e8b3dc.webp", as: "image" },
+  { href: "/v13/assets/badge-192-5be4a646d4214276.webp", as: "image" },
 ];
 
 function preloadAssets(
@@ -56,7 +55,7 @@ function preloadAssets(
       as: asset.as,
       type: asset.type,
       crossOrigin: asset.crossOrigin,
-      fetchPriority: asset.href.includes("4bc0dff166e176d9") ? "high" : "auto",
+      fetchPriority: asset.href.includes("4bc0dff166e176d9") || asset.href.includes("badge-384") ? "high" : "auto",
     });
   }
 }
@@ -89,7 +88,7 @@ export function V13Studio({ initialHash }: { initialHash?: string }) {
         return;
       }
       script = document.createElement("script");
-      script.src = "/v13/js/runtime.js?v=13.3.2";
+      script.src = "/v13/js/runtime.js?v=13.4.0";
       script.async = false;
       script.dataset.mbV13 = "runtime";
       script.addEventListener("load", () => {

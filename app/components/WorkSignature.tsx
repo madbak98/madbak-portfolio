@@ -15,6 +15,7 @@ export function WorkSignature({
       alt="Developed by MADBAK"
       width={826}
       height={619}
+      sizes="(max-width: 640px) 96px, 112px"
       className={`h-24 w-auto sm:h-28 ${className}`}
       style={style}
     />

@@ -86,6 +86,12 @@ change(0);face.onclick=()=>{change((mood+1)%3);bubble.hidden=mood!==0;if(!mood)g
 const warmFaces=()=>{for(let i=1;i<4;i++){const img=face.children[i];if(!img)continue;img.loading='eager';if(img.decode)img.decode().catch(()=>{})}}
 if('requestIdleCallback' in window)requestIdleCallback(warmFaces,{timeout:2500});else setTimeout(warmFaces,900)
 const shots=['/v13/assets/2cae9abb4052c381.webp','/v13/assets/eff366bce5fdd9d8.webp','/v13/assets/b1d73bcd0fdc053e.webp','/v13/assets/11bc441eb3eaad79.webp','/v13/assets/d8f6f5501feddc27.webp','/v13/assets/089c6a1cc6d230e3.webp','/v13/assets/1e73ea2ad90d203d.webp','/v13/assets/bcaa4f7237a8bec2.webp','/v13/assets/d7c486db31cf1783.webp']
+let shotsPrefetched=false
+function prefetchShots(){
+ if(shotsPrefetched)return
+ shotsPrefetched=true
+ shots.forEach(src=>{const pic=new Image();pic.decoding='async';pic.src=src})
+}
 const poster=$('#poster')
 let slide=0
 function showShot(n){
@@ -130,6 +136,7 @@ bubble.style.opacity=Math.max(0,1-t*5)
 face.style.transform='scale('+(1+t*.75)+')';$('.copy').style.opacity=1-t;$('.copy').style.marginLeft=-t*25+'vw'
 let work=$('#work'),nearWork=scrollY+innerHeight*1.35>work.offsetTop
 if(nearWork){
+prefetchShots()
 let f=Math.max(0,Math.min(2.999,3*(scrollY-work.offsetTop)/(work.offsetHeight-$('.works').offsetHeight))),k=Math.floor(f),p=projects[k]
 if(k!==prev){prev=k;showShot(0);$('.details strong').textContent=p[1];$('.details span').textContent=p[2];$('.details a').href=p[4];buttons.forEach((b,i)=>b.className=i===k?'on':'')}
 if(!reduce){let z=Math.sin((f-k)*Math.PI);poster.style.transform='scale('+(0.96+z*.04)+') rotateY('+Math.sin(f*2*Math.PI)*3+'deg)'}

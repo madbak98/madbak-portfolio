@@ -15,8 +15,7 @@
 <link rel="preload" href="/v13/assets/a61cea062892e928.webp" as="image">
 <link rel="preload" href="/v13/assets/25f53f7843b6a8c6.webp" as="image">
 <link rel="preload" href="/v13/assets/70d7d41054bcd31f.webp" as="image">
-<link rel="preload" href="/v13/assets/43a5f6c7e747a5d4.webp" as="image">
-<link rel="preload" href="/v13/assets/cde9cb92c0e8b3dc.webp" as="image">
+<link rel="preload" href="/v13/assets/badge-192-5be4a646d4214276.webp" as="image">
 <script src="/v13/js/gsap.min.js"></script>
 <style>
   @font-face {
@@ -920,6 +919,7 @@
   }
   #what-i-do-v5 .wid-seal{
     width:clamp(74px,6.2vw,112px);
+    height:auto;
     filter:drop-shadow(0 3px 4px #07081066);
   }
   #what-i-do-v5 .head .title{
@@ -1027,7 +1027,7 @@
   @media(max-width:640px){
     #what-i-do-v5 .head .title{font-size:clamp(37px,11.2vw,62px)}
     #what-i-do-v5 .head .services-line{font-size:15px}
-    #what-i-do-v5 .wid-seal{width:74px}
+    #what-i-do-v5 .wid-seal{width:74px;height:auto}
     #what-i-do-v5 .bay-label{flex-direction:column;align-items:center;gap:4px;font-size:11px;min-height:3.4em;text-align:center}
     #what-i-do-v5 .info-row{grid-template-columns:1.3em 1fr;gap:6px}
     #what-i-do-v5 .info-title{font-size:clamp(23px,6vw,30px)}
@@ -1064,7 +1064,7 @@
     <div class="debug-layer" id="debug-layer" aria-hidden="true"></div>
 
     <header class="head">
-      <div class="wid-kicker"><img class="wid-seal" id="wid-seal" src="/v13/assets/cde9cb92c0e8b3dc.webp" alt="MADBAK" decoding="async" fetchpriority="high"><span>/</span><span>1998</span></div>
+      <div class="wid-kicker"><img class="wid-seal" id="wid-seal" src="/v13/assets/badge-192-5be4a646d4214276.webp" srcset="/v13/assets/badge-192-5be4a646d4214276.webp 192w, /v13/assets/badge-384-82a741eab1987c54.webp 384w, /v13/assets/badge-768-76bf56fd1149f807.webp 768w" sizes="72px" width="814" height="609" alt="MADBAK" decoding="async" fetchpriority="high"><span>/</span><span>1998</span></div>
       <h1 class="title" id="wid-heading"><span class="reveal-mask"><span class="reveal-inner">WHAT I DO<span class="dot">.</span></span></span></h1>
       <p class="services-line"><span class="reveal-mask"><span class="reveal-inner">Independent design &amp; development.</span></span></p>
     </header>
@@ -1584,6 +1584,19 @@ function createMadbakPhosphor(makeCanvas) {
 
   ANIMATION_CONFIG["02"].src = ANIMATION_CONFIG.standby.src;
   ANIMATION_CONFIG["03"].src = ANIMATION_CONFIG.standby.src;
+  let cart01Ready = null;
+  function ensureCart01() {
+    if (!cart01Ready) {
+      cart01Ready = loadImage(ANIMATION_CONFIG["01"].src).then((img) => {
+        phosphorEngine.prepare(img);
+        return img;
+      });
+    }
+    return cart01Ready;
+  }
+  function warmCart01() {
+    ensureCart01().catch(() => {});
+  }
   const phosphorEngine = createMadbakPhosphor((w,h)=>{
     const surface=document.createElement("canvas");surface.width=w;surface.height=h;return surface;
   });
@@ -2046,7 +2059,8 @@ function createMadbakPhosphor(makeCanvas) {
   async function applyMode(next) {
     const cfg = ANIMATION_CONFIG[next] || ANIMATION_CONFIG.standby;
     if ((cfg.type === "spritesheet" || cfg.type === "phosphor") && cfg.src) {
-      await loadImage(cfg.src);
+      if (next === "01") await ensureCart01();
+      else await loadImage(cfg.src);
       showSprite(next);
     } else {
       mode = next;
@@ -2393,7 +2407,11 @@ function createMadbakPhosphor(makeCanvas) {
     const btn = buttons[id];
     const shell = shells[id];
     btn.addEventListener("click", () => select(id));
+    btn.addEventListener("pointerdown", () => { if (id === "01") warmCart01(); });
+    btn.addEventListener("touchstart", () => { if (id === "01") warmCart01(); }, { passive: true });
+    btn.addEventListener("focus", () => { if (id === "01") warmCart01(); });
     btn.addEventListener("pointerenter", (e) => {
+      if (id === "01") warmCart01();
       if (calOpen || introActive || e.pointerType !== "mouse" || busy || activeId === id) return;
       if (shell.dataset.flying === "1") return;
       hoverId = id;
@@ -2837,21 +2855,21 @@ function createMadbakPhosphor(makeCanvas) {
   Promise.all([
     Promise.resolve({"monitor":{"w":1771,"h":1890},"glass":{"bbox":{"left":0.116318,"top":0.24127,"right":0.711462,"bottom":0.74127},"contour":[]},"slot":{"left":0.371542,"right":0.75607,"back":0.092593,"front":0.130688,"lip":0.131746,"centerX":0.563806},"label":{"quad":[[0.379447,0.174074],[0.56917,0.177778],[0.572558,0.211111],[0.39074,0.207937]],"center":[0.477979,0.192725]},"cartridge":{"w":1585,"h":1698,"bodyLeft":0.010095,"bodyRight":0.989905,"connectorLeft":0.198738,"connectorRight":0.754574,"connectorTop":0.762073,"connectorBottom":0.931096,"connectorCX":0.476656,"bottom":0.990577,"centerX":0.5},"dock":{"w":1779,"h":1074,"slotLeft":0.306352,"slotRight":0.673412,"slotBack":0.405959,"slotFront":0.50838,"lip":0.509311,"centerX":0.489882,"wellLeft":0.292299,"wellRight":0.938729,"wellBack":0.419926,"centerY":0.49}}),
     loadImage(ANIMATION_CONFIG.standby.src),
-    loadImage(ANIMATION_CONFIG["01"].src),
     (document.fonts ? document.fonts.load('700 34px "MADBAK Terminal"').catch(()=>[]) : Promise.resolve()),
     loadImage("/v13/assets/a299433a30ba6af4.webp"),
     loadImage("/v13/assets/aaff5b4ee0cd7bb7.webp"),
     loadImage("/v13/assets/25f53f7843b6a8c6.webp"),
-    loadImage("/v13/assets/cde9cb92c0e8b3dc.webp"),
+    loadImage("/v13/assets/badge-192-5be4a646d4214276.webp"),
     ...ORDER.map(id=>loadImage(shells[id].querySelector(".cart-img").src))
   ]).then(([reg]) => {
     REG = reg || FALLBACK_REG;
     return applyCleanBody().then(() => decodeDomImages()).then(() => {
       phosphorEngine.prepare(images[ANIMATION_CONFIG.standby.src]);
-      phosphorEngine.prepare(images[ANIMATION_CONFIG["01"].src]);
       lastTs = performance.now();
       requestAnimationFrame(tick);
       armIntro();
+      if ("requestIdleCallback" in window) requestIdleCallback(warmCart01, { timeout: 1600 });
+      else setTimeout(warmCart01, 500);
     });
   }).catch((err) => {
     console.error("Asset load failed", err);
